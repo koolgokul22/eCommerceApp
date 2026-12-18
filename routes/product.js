@@ -28,7 +28,7 @@ router.route("/product/:id").get(isLoggedIn, getProductById);
 //not tested
 router.route("/review").put(isLoggedIn, addReview); //PUT beacuse we are not adding a new product object , just updating the existing product obj
 router.route("/review/:id").delete(isLoggedIn, deleteReview); //not tested
-router.route("reviews/:id").get(isLoggedIn, getReviewsByProductId); //not tested
+router.route("/reviews/:id").get(isLoggedIn, getReviewsByProductId); //not tested
 
 //Admin routes
 router.route("/admin/product/add").post(isLoggedIn, isAdmin, adminAddProduct);
