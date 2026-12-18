@@ -52,10 +52,8 @@ exports.makeProduct = (addedBy, overrides = {}) =>
 
 exports.bearer = async (user) => `Bearer ${await user.getJWTToken()}`;
 
-// The app has no error-handling middleware yet, so a refused request
-// comes back from Express's default handler (status 500, HTML body)
-// rather than the 400/401/403 the controllers pass to next().
-// These helpers check that the request was refused, whatever the code.
+// Checks that a request was refused without logging anyone in.
+// tests/errors.test.js checks the exact status codes.
 exports.expectRefused = (res) => {
   expect(res.status).toBeGreaterThanOrEqual(400);
   expect(res.body.success).not.toBe(true);

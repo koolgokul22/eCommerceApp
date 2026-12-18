@@ -52,4 +52,8 @@ app.get("/signuptest", (req, res) => {
   res.render("signuptest");
 });
 
+//error handler: must come after all the routes
+const errorHandler = require("./middlewares/errorHandler");
+app.use(errorHandler);
+
 module.exports = app;
