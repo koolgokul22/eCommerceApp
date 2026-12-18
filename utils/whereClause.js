@@ -48,7 +48,7 @@ class WhereClause {
     //query is an object . We need to convert it to a string to work with regexes
     let stringifiedQuery = JSON.stringify(query);
 
-    const regexPattern = "/\b(gte|lte|gt|lt)\b/g"; //g-> global - replace all the matches
+    const regexPattern = /\b(gte|lte|gt|lt)\b/g; //a regex literal, not a string; g-> global - replace all the matches
 
     stringifiedQuery = stringifiedQuery.replace(
       regexPattern,
