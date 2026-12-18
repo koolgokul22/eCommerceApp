@@ -143,12 +143,12 @@ exports.resetPassword = BigPromise(async (req, res, next) => {
     .digest("hex");
 
   const user = await User.findOne({
-    encryptedToken,
+    forgotPasswordToken: encryptedToken,
     forgotPasswordExpiry: { $gt: Date.now() },
   });
 
   if (!user) {
-    return next(new CustomError("Invalid token or token expired"), 400);
+    return next(new CustomError("Invalid token or token expired", 400));
   }
 
   if (req.body.password !== req.body.confirmPassword) {
