@@ -2,6 +2,7 @@
 
 **A Node.js and Express backend for an online clothing store, with JWT auth, role-based access, product search and filtering, orders, and Razorpay and Stripe payments.**
 
+[![CI](https://github.com/koolgokul22/eCommerceApp/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/koolgokul22/eCommerceApp/actions/workflows/ci.yml)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
@@ -61,6 +62,14 @@ npm install
 npm run dev        # or: npm start
 ```
 
+## Tests
+
+```bash
+npm test                         # Jest + Supertest
+```
+
+The 25 API tests cover sign-up, login, the token cookie and Bearer header, logout, admin and manager role checks, product listing with search and paging, single products, reviews, and admin add and delete. Cloudinary is mocked, so no image is uploaded. On a laptop the tests start an in-memory MongoDB; GitHub Actions runs them against a MongoDB 6 container on every push and pull request.
+
 ## Environment variables
 
 ```env
@@ -97,6 +106,5 @@ swagger.yaml   API documentation
 
 ## Roadmap
 
-- Automated tests
 - Order status updates and delivery tracking for admins
 - A `.env.example` file and Docker setup
