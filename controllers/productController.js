@@ -52,6 +52,10 @@ exports.addReview = BigPromise(async (req, res, next) => {
 
   const product = await Product.findById(productId);
 
+  if (!product) {
+    return next(new CustomError("Product not found", 400));
+  }
+
   const isAlreadyReviewed = product.reviews.find(
     (review) => review.user.toString() === req.user._id.toString() // WHY toString() -> because ID is an BSON object
   );
@@ -82,26 +86,32 @@ exports.addReview = BigPromise(async (req, res, next) => {
 });
 
 exports.deleteReview = BigPromise(async (req, res, next) => {
-  const { prodId } = req.params.id;
+  const prodId = req.params.id;
 
   const product = await Product.findById(prodId);
 
+  if (!product) {
+    return next(new CustomError("Product not found", 400));
+  }
+
+  //keep every review except the logged-in user's own
   const reviews = product.reviews.filter(
-    (review) => review.user.toString() === req.user_id.toString()
+    (review) => review.user.toString() !== req.user._id.toString()
   );
 
   //adjust the ratings
-  const noOfReviews = reviews.length;
+  const numberOfReviews = reviews.length;
 
-  product.ratings =
-    reviews.reduce((acc, item) => item.rating + acc, 0) / noOfReviews;
+  const ratings = numberOfReviews
+    ? reviews.reduce((acc, item) => item.rating + acc, 0) / numberOfReviews
+    : 0;
 
   await Product.findByIdAndUpdate(
     prodId,
     {
       reviews,
-      ratings: product.ratings,
-      numberOfReviews: numberOfReviews,
+      ratings,
+      numberOfReviews,
     },
     {
       new: true,
@@ -116,11 +126,13 @@ exports.deleteReview = BigPromise(async (req, res, next) => {
 });
 
 exports.getReviewsByProductId = BigPromise(async (req, res, next) => {
-  const { prodId } = req.params.id;
+  const prodId = req.params.id;
 
   const product = await Product.findById(prodId);
 
-  //handle product == null or not present
+  if (!product) {
+    return next(new CustomError("Product not found", 400));
+  }
 
   res.status(200).json({
     success: true,
