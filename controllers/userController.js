@@ -290,7 +290,7 @@ exports.adminUpdateUserDetails = BigPromise(async (req, res, next) => {
 
 //delete data from DB and photo from Cloudinary
 exports.adminDeleteUser = BigPromise(async (req, res, next) => {
-  const userId = req.param.id;
+  const userId = req.params.id;
 
   const user = await User.findById(userId);
   if (!user) {
@@ -300,7 +300,7 @@ exports.adminDeleteUser = BigPromise(async (req, res, next) => {
   const photoId = user.photo.id;
   await cloudinary.uploader.destroy(photoId);
 
-  console.log(await user.remove());
+  await user.remove();
 
   res.status(200).json({
     success: true,
