@@ -185,7 +185,7 @@ exports.updatePassword = BigPromise(async (req, res, next) => {
   const user = await User.findById(userId).select("+password");
 
   if (!user) {
-    return next(new CustomError("User does not exist"), 500);
+    return next(new CustomError("User does not exist", 404));
   }
 
   // User will be sending old password, new password in req body

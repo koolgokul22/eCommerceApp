@@ -17,6 +17,11 @@ exports.isLoggedIn = BigPromise(async (req, res, next) => {
 
   req.user = await User.findById(user.id);
 
+  // The token can outlive its account, for example after an admin deletes it
+  if (!req.user) {
+    return next(new CustomerError("Please login to access this page", 401));
+  }
+
   next();
 });
 
