@@ -68,7 +68,7 @@ npm run dev        # or: npm start
 npm test                         # Jest + Supertest
 ```
 
-The 51 API tests cover sign-up, login, the token cookie and Bearer header, logout, admin and manager role checks, product listing with search, paging and price or rating filters, single products, adding, viewing and deleting reviews, admin add and delete, password reset, and the JSON error responses (400, 401, 403). Cloudinary is mocked, so no image is uploaded. On a laptop the tests start an in-memory MongoDB; GitHub Actions runs them against a MongoDB 6 container on every push and pull request.
+The 62 API tests cover sign-up, login, the token cookie and Bearer header, logout, admin and manager role checks, admin user and order delete, login tokens for deleted accounts, product listing with search, paging and price or rating filters, single products, adding, viewing and deleting reviews, admin product add and delete, password reset and password change, and the JSON error responses (400, 401, 403). Cloudinary is mocked, so no image is uploaded. On a laptop the tests start an in-memory MongoDB; GitHub Actions runs them against a MongoDB 6 container on every push and pull request.
 
 ## Environment variables
 
